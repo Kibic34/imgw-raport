@@ -3,6 +3,7 @@ from datetime import datetime
 
 # ✅ Google Drive
 from google.oauth2.credentials import Credentials
+from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
@@ -51,8 +52,13 @@ with sync_playwright() as p:
 SCOPES = ["https://www.googleapis.com/auth/drive.file"]
 
 creds = Credentials.from_authorized_user_file(
-    "token.json", SCOPES
+    "token.json",
+    SCOPES
 )
+
+# ✅ automatyczne odświeżenie tokena
+if creds.expired and creds.refresh_token:
+    creds.refresh(Request())
 
 service = build("drive", "v3", credentials=creds)
 
