@@ -57,13 +57,15 @@ creds = service_account.Credentials.from_service_account_file(
 
 service = build("drive", "v3", credentials=creds)
 
-# ✅ TEST DOSTĘPU DO FOLDERU
-folder = service.files().get(
-    fileId=FOLDER_ID,
-    fields="id,name"
+# ✅ TEST - pokaż wszystkie pliki i foldery widoczne dla Service Account
+results = service.files().list(
+    pageSize=20,
+    fields="files(id,name,mimeType)"
 ).execute()
 
-print(folder)
+print("=== WIDOCZNE ZASOBY ===")
+print(results)
+print("=======================")
 
 file_metadata = {
     "name": filename,
