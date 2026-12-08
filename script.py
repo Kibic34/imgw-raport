@@ -59,14 +59,11 @@ creds = service_account.Credentials.from_service_account_file(
 print("SERVICE ACCOUNT:")
 print(creds.service_account_email)
 
-service = build("drive", "v3", credentials=creds)
-
 results = service.files().list(
-    q="trashed=false",
-    pageSize=100,
+    q="sharedWithMe=true",
     supportsAllDrives=True,
     includeItemsFromAllDrives=True,
-    fields="files(id,name,mimeType)"
+    fields="files(id,name)"
 ).execute()
 
 print(results)
