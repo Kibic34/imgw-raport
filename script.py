@@ -55,9 +55,10 @@ creds = service_account.Credentials.from_service_account_file(
     scopes=SCOPES
 )
 
-# Test TYMCZOSOWO
 print("SERVICE ACCOUNT:")
 print(creds.service_account_email)
+
+service = build("drive", "v3", credentials=creds)
 
 results = service.files().list(
     q="sharedWithMe=true",
