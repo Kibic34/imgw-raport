@@ -83,7 +83,3 @@ file = service.files().create(
 ).execute()
 
 print(f"✅ Wysłano na Google Drive: {file.get('id')}")
-
-<br>
-Sprawdź cały kod
-<br aria-hidden="true">
