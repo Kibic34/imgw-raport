@@ -57,15 +57,14 @@ creds = service_account.Credentials.from_service_account_file(
 
 service = build("drive", "v3", credentials=creds)
 
-# ✅ TEST - pokaż wszystkie pliki i foldery widoczne dla Service Account
 results = service.files().list(
     pageSize=20,
-    fields="files(id,name,mimeType)"
+    fields="files(id,name,mimeType)",
+    supportsAllDrives=True,
+    includeItemsFromAllDrives=True
 ).execute()
 
-print("=== WIDOCZNE ZASOBY ===")
 print(results)
-print("=======================")
 
 file_metadata = {
     "name": filename,
