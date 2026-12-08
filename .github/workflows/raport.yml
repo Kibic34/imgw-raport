@@ -27,7 +27,7 @@ jobs:
       # ✅ Google Client service acount
       - name: Create credentials file
         run: |
-          cat <<EOF > credentials.json
+          cat <<'EOF' > credentials.json
           ${{ secrets.GOOGLE_SERVICE_ACCOUNT }}
           EOF
 
