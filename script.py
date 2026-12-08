@@ -7,7 +7,7 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
 # ✅ ID folderu
-FOLDER_ID = "1CSlQH2Oiq7lGk3dQ4olhPY5Lfq_rqzY0"
+FOLDER_ID = "1WRZ0IQE9VpAmTZ3wJcQpCY6veueyhjDq"
 
 URL = "https://hydro.imgw.pl/#/list/hydro?rpp=20&pf=0&c=229&cols=c,n,r,ic,csv,csd,tc,wv,dtw,dta,mdf,av"
 
@@ -62,10 +62,11 @@ print(creds.service_account_email)
 service = build("drive", "v3", credentials=creds)
 
 results = service.files().list(
-    pageSize=20,
-    fields="files(id,name,mimeType)",
+    q="trashed=false",
+    pageSize=100,
     supportsAllDrives=True,
-    includeItemsFromAllDrives=True
+    includeItemsFromAllDrives=True,
+    fields="files(id,name,mimeType)"
 ).execute()
 
 print(results)
