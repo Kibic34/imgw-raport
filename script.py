@@ -57,6 +57,14 @@ creds = service_account.Credentials.from_service_account_file(
 
 service = build("drive", "v3", credentials=creds)
 
+# ✅ TEST DOSTĘPU DO FOLDERU
+folder = service.files().get(
+    fileId=FOLDER_ID,
+    fields="id,name"
+).execute()
+
+print(folder)
+
 file_metadata = {
     "name": filename,
     "parents": [FOLDER_ID]
