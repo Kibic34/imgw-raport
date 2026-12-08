@@ -45,7 +45,7 @@ with sync_playwright() as p:
 # ✅ GOOGLE DRIVE (OAuth)
 # =========================
 
-SCOPES = ["https://www.googleapis.com/auth/drive.file]
+SCOPES = ["https://www.googleapis.com/auth/drive.file"]
 
 creds = service_account.Credentials.from_service_account_file(
     "credentials.json",
@@ -58,15 +58,15 @@ print(creds.service_account_email)
 service = build("drive", "v3", credentials=creds)
 
 results = service.files().list(
-    q="sharedWithMe=true",
+    pageSize=100,
     supportsAllDrives=True,
     includeItemsFromAllDrives=True,
-    fields="files(id,name)"
+    fields="files(id,name,mimeType)"
 ).execute()
 
-print("=== SHARED WITH ME ===")
+print("=== WIDOCZNE ZASOBY ===")
 print(results)
-print("======================")
+print("=======================")
 
 file_metadata = {
     "name": filename,
