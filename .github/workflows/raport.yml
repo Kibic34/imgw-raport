@@ -24,11 +24,17 @@ jobs:
           pip install playwright google-api-python-client google-auth google-auth-httplib2 google-auth-oauthlib
           playwright install chromium
 
-      # ✅ Google Client service acount
+      # ✅ OAuth pliki
       - name: Create credentials file
         run: |
-          cat <<'EOF' > credentials.json
-          ${{ secrets.GOOGLE_SERVICE_ACCOUNT }}
+          cat <<EOF > credentials.json
+          ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          EOF
+
+      - name: Create credentials file
+        run: |
+          cat <<EOF > token.json
+          ${{ secrets.GOOGLE_TOKEN }}
           EOF
 
       - name: Run script
