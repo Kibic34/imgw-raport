@@ -67,7 +67,9 @@ results = service.files().list(
     fields="files(id,name)"
 ).execute()
 
+print("=== SHARED WITH ME ===")
 print(results)
+print("======================")
 
 file_metadata = {
     "name": filename,
