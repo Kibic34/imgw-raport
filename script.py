@@ -67,7 +67,7 @@ media = MediaFileUpload(filename, mimetype="text/csv")
 file = service.files().create(
     body=file_metadata,
     media_body=media,
-    fields="id"
+    fields="id",
     supportsAllDrives=True
 ).execute()
 
