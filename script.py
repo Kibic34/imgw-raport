@@ -60,16 +60,25 @@ print(creds.service_account_email)
 
 service = build("drive", "v3", credentials=creds)
 
-results = service.files().list(
-    q="sharedWithMe=true",
+folder = service.files().get(
+    fileId=FOLDER_ID,
     supportsAllDrives=True,
-    includeItemsFromAllDrives=True,
-    fields="files(id,name)"
+    fields="id,name"
 ).execute()
 
-print("=== SHARED WITH ME ===")
+print("FOLDER:")
+print(folder)
+
+results = service.files().list(
+    pageSize=100,
+    supportsAllDrives=True,
+    includeItemsFromAllDrives=True,
+    fields="files(id,name,mimeType)"
+).execute()
+
+print("=== WIDOCZNE ZASOBY ===")
 print(results)
-print("======================")
+print("=======================")
 
 file_metadata = {
     "name": filename,
