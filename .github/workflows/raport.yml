@@ -1,10 +1,7 @@
-# Test force scheduler
 name: IMGW raport
 
 on:
- workflow_dispatch: # ✅ tylko ręczne uruchamianie (API / cron-job)
- # zapisane: schedule: - cron: '0 6 * * *' # 8:00 Poland
-
+  workflow_dispatch:
 
 jobs:
   run:
@@ -24,14 +21,13 @@ jobs:
           pip install playwright google-api-python-client google-auth google-auth-httplib2 google-auth-oauthlib
           playwright install chromium
 
-      # ✅ OAuth pliki
       - name: Create credentials file
         run: |
           cat <<EOF > credentials.json
           ${{ secrets.GOOGLE_CLIENT_SECRET }}
           EOF
 
-      - name: Create credentials file
+      - name: Create token file
         run: |
           cat <<EOF > token.json
           ${{ secrets.GOOGLE_TOKEN }}
